@@ -1,8 +1,6 @@
 {
   "env": {
-    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
-    "CP_MODE": "shadow",
-    "CP_WORKLOAD": "interactive"
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
   },
   "model": "opus",
   "hooks": {
@@ -77,19 +75,6 @@
           }
         ]
       }
-    ],
-    "PreToolUse": [
-      {
-        "matcher": "Read|Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/home/josh/Code/TheAITeam/skim/bin/cp-hook.ts",
-            "args": [],
-            "timeout": 5
-          }
-        ]
-      }
     ]
   },
   "statusLine": {
@@ -116,10 +101,21 @@
         "source": "github",
         "repo": "queso/DevTrack"
       }
+    },
+    "the-ai-team-plugin": {
+      "source": {
+        "source": "directory",
+        "path": "/Users/josh/Code/The-Ai-team"
+      }
     }
   },
   "feedbackDrafts": "off",
   "alwaysThinkingEnabled": true,
+  "modelSettings": {
+    "claude-opus-5": {
+      "effortLevel": "medium"
+    }
+  },
   "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true,
   "agentPushNotifEnabled": true
