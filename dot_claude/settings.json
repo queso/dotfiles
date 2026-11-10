@@ -16,7 +16,7 @@
       "mcp__claude-in-chrome__javascript_tool"
     ]
   },
-  "model": "opus[1m]",
+  "model": "fable",
   "hooks": {
     "UserPromptSubmit": [
       {
