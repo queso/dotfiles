@@ -2,7 +2,8 @@
   "env": {
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
     "CP_MODE": "split",
-    "CP_WORKLOAD": "interactive"
+    "CP_WORKLOAD": "interactive",
+    "CLAUDE_CODE_PLUGIN_DIRS": "/home/josh/Code/TheAITeam/skim-handoff/mods/handoff-note"
   },
   "model": "opus",
   "hooks": {
@@ -14,14 +15,25 @@
             "command": "bash ~/.claude/hooks/screenshot-relay.sh"
           }
         ]
-      }
-    ],
-    "SessionStart": [
+      },
       {
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"$HOME/.claude/skills/handoff/scripts/session-start.sh\""
+            "command": "f=/home/josh/Code/TheAITeam/skim-handoff/bin/cp-handoff.ts; [ -f \"$f\" ] && bun \"$f\" prompt || true",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=/home/josh/Code/TheAITeam/skim-handoff/bin/cp-handoff.ts; [ -f \"$f\" ] && bun \"$f\" session-start || true",
+            "timeout": 10
           }
         ]
       },
@@ -119,6 +131,15 @@
             "type": "command",
             "command": "bun /home/josh/Code/TheAITeam/Cortex/hooks/cortex-used.ts",
             "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=/home/josh/Code/TheAITeam/skim-handoff/bin/cp-handoff.ts; [ -f \"$f\" ] && bun \"$f\" stop || true",
+            "timeout": 15
           }
         ]
       }
