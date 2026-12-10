@@ -5,7 +5,7 @@
     "CP_WORKLOAD": "interactive",
     "CLAUDE_CODE_PLUGIN_DIRS": "/home/josh/Code/TheAITeam/skim-handoff/mods/handoff-note"
   },
-  "model": "opus",
+  "model": "opus[1m]",
   "hooks": {
     "UserPromptSubmit": [
       {
