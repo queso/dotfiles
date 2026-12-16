@@ -3,7 +3,7 @@
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
     "CP_MODE": "split",
     "CP_WORKLOAD": "interactive",
-    "CLAUDE_CODE_PLUGIN_DIRS": "/home/josh/Code/TheAITeam/skim-handoff/mods/handoff-note"
+    "CLAUDE_CODE_PLUGIN_DIRS": "/home/josh/Code/TheAITeam/recap/mods/recap-note"
   },
   "model": "opus",
   "hooks": {
@@ -20,7 +20,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "f=/home/josh/Code/TheAITeam/skim-handoff/bin/cp-handoff.ts; [ -f \"$f\" ] && bun \"$f\" prompt || true",
+            "command": "f=/home/josh/Code/TheAITeam/recap/bin/recap.ts; [ -f \"$f\" ] && bun \"$f\" prompt || true",
             "timeout": 5
           }
         ]
@@ -32,7 +32,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "f=/home/josh/Code/TheAITeam/skim-handoff/bin/cp-handoff.ts; [ -f \"$f\" ] && bun \"$f\" session-start || true",
+            "command": "f=/home/josh/Code/TheAITeam/recap/bin/recap.ts; [ -f \"$f\" ] && bun \"$f\" session-start || true",
             "timeout": 10
           }
         ]
@@ -138,7 +138,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "f=/home/josh/Code/TheAITeam/skim-handoff/bin/cp-handoff.ts; [ -f \"$f\" ] && bun \"$f\" stop || true",
+            "command": "f=/home/josh/Code/TheAITeam/recap/bin/recap.ts; [ -f \"$f\" ] && bun \"$f\" stop || true",
             "timeout": 15
           }
         ]
