@@ -1,6 +1,6 @@
 [user]
   name = Josh Owens
-  email = joshua.owens@gmail.com
+	email = eval@localhost
 [color]
   branch = auto
   diff = auto
