@@ -3,7 +3,8 @@
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
     "CP_MODE": "split",
     "CP_WORKLOAD": "interactive",
-    "CLAUDE_CODE_PLUGIN_DIRS": "/home/josh/Code/TheAITeam/recap/mods/recap-note"
+    "CLAUDE_CODE_PLUGIN_DIRS": "/home/josh/Code/TheAITeam/recap/mods/recap-note",
+    "RECAP_DECISIONS": "1"
   },
   "model": "opus",
   "hooks": {
