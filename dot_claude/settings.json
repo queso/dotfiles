@@ -1,6 +1,7 @@
 {
   "env": {
-    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
+    "CLAUDE_CODE_PLUGIN_DIRS": "/Users/josh/Code/TheAITeam/recap/mods/recap-note"
   },
   "permissions": {
     "allow": [
@@ -26,6 +27,15 @@
             "command": "bash ~/.claude/hooks/screenshot-relay.sh"
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$HOME/Code/TheAITeam/recap/bin/recap.ts; [ -f \"$f\" ] && bun \"$f\" prompt || true",
+            "timeout": 5
+          }
+        ]
       }
     ],
     "SessionStart": [
@@ -44,6 +54,16 @@
           {
             "type": "command",
             "command": "bash \"$HOME/.claude/hooks/herdr-agent-state.sh\" session",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "clear|startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$HOME/Code/TheAITeam/recap/bin/recap.ts; [ -f \"$f\" ] && bun \"$f\" session-start || true",
             "timeout": 10
           }
         ]
@@ -78,6 +98,17 @@
             "type": "command",
             "command": "[ -x $HOME/.local/bin/herdmates ] && $HOME/.local/bin/herdmates hook TaskCompleted || true",
             "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$HOME/Code/TheAITeam/recap/bin/recap.ts; [ -f \"$f\" ] && bun \"$f\" stop || true",
+            "timeout": 15
           }
         ]
       }
