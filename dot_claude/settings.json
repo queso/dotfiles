@@ -33,14 +33,6 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"$HOME/.claude/skills/handoff/scripts/session-start.sh\""
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
             "command": "bash \"$HOME/.claude/hooks/chezmoi-drift.sh\"",
             "timeout": 10
           }
