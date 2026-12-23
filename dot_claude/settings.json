@@ -33,7 +33,22 @@
         "hooks": [
           {
             "type": "command",
-            "command": "f=/home/josh/Code/TheAITeam/recap/bin/recap.ts; [ -f \"$f\" ] && bun \"$f\" session-start || true",
+            "command": "f=/home/josh/Code/TheAITeam/recap/bin/recap.ts; [ -f \"$f\" ] && bun \"$f\" session-start 1/4 || true",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "f=/home/josh/Code/TheAITeam/recap/bin/recap.ts; [ -f \"$f\" ] && bun \"$f\" session-start 2/4 || true",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "f=/home/josh/Code/TheAITeam/recap/bin/recap.ts; [ -f \"$f\" ] && bun \"$f\" session-start 3/4 || true",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "f=/home/josh/Code/TheAITeam/recap/bin/recap.ts; [ -f \"$f\" ] && bun \"$f\" session-start 4/4 || true",
             "timeout": 10
           }
         ]
