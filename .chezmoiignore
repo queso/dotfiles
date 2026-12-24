@@ -1,5 +1,6 @@
 # Not targets: repo plumbing and script inputs.
 README.md
+AUTO_MERGE.md
 bootstrap.sh
 brew
 tmux
