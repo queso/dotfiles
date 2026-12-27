@@ -1,0 +1,56 @@
+# Arch tier: the Brewfile's tools from pacman. Arch boxes do not get Homebrew.
+# Consumed by run_onchange_before_05-pacman-packages.sh.tmpl. One package per line.
+# herdr comes from the omarchy repo; on plain Arch install it another way first.
+# Not packaged in core/extra and left out: k3d, n (mise or pacman's nodejs covers node).
+
+# System
+git
+curl
+zsh
+base-devel
+docker
+openssh
+
+# Core tools
+jq
+wget
+fzf
+parallel
+age
+glow
+direnv
+
+# Cloud & infra
+aws-cli-v2
+github-cli
+ansible
+terraform
+mkcert
+
+# Kubernetes
+kubectl
+helm
+k9s
+kompose
+kubeconform
+kubectx
+kubeseal
+minikube
+
+# Dev
+tmux
+nodejs
+npm
+pnpm
+bun
+
+# Editor
+neovim
+ripgrep
+fd
+lazygit
+tree-sitter-cli
+
+# Agent runtime
+herdr
+rustup

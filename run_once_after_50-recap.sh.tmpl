@@ -1,0 +1,8 @@
+{{ if eq .chezmoi.os "linux" -}}
+#!/bin/bash
+# recap: the Claude Code hooks in ~/.claude/settings.json run it from this path with bun.
+set -e
+[ -d "$HOME/Code/TheAITeam/recap" ] && exit 0
+mkdir -p "$HOME/Code/TheAITeam"
+git clone -q git@github.com:theaiteam-dev/recap.git "$HOME/Code/TheAITeam/recap"
+{{ end -}}

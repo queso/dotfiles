@@ -13,14 +13,6 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash ~/.claude/hooks/screenshot-relay.sh"
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
             "command": "f=/home/josh/Code/TheAITeam/recap/bin/recap.ts; [ -f \"$f\" ] && bun \"$f\" prompt || true",
             "timeout": 5
           }
@@ -76,7 +68,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bun /home/josh/Code/TheAITeam/Cortex/src/cli/index.ts msg inbox --hook",
+            "command": "f=/home/josh/Code/TheAITeam/Cortex/src/cli/index.ts; [ -f \"$f\" ] || exit 0; exec bun \"$f\" msg inbox --hook",
             "timeout": 10
           }
         ]
@@ -121,8 +113,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/home/josh/Code/TheAITeam/skim-read-hook/bin/cp-hook.ts",
-            "args": [],
+            "command": "f=/home/josh/Code/TheAITeam/skim-read-hook/bin/cp-hook.ts; [ -x \"$f\" ] || exit 0; exec \"$f\"",
             "timeout": 5
           }
         ]
@@ -145,7 +136,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bun /home/josh/Code/TheAITeam/Cortex/hooks/cortex-used.ts",
+            "command": "f=/home/josh/Code/TheAITeam/Cortex/hooks/cortex-used.ts; [ -f \"$f\" ] || exit 0; exec bun \"$f\"",
             "timeout": 10
           }
         ]
@@ -165,7 +156,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bun /home/josh/Code/TheAITeam/Cortex/hooks/cortex-used.ts",
+            "command": "f=/home/josh/Code/TheAITeam/Cortex/hooks/cortex-used.ts; [ -f \"$f\" ] || exit 0; exec bun \"$f\"",
             "timeout": 10
           }
         ]

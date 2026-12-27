@@ -1,7 +1,7 @@
 # dotfiles
 
 Managed with [chezmoi](https://www.chezmoi.io). Source repo is `~/dotfiles` (this repo),
-targets are real files in `$HOME`. macOS and Linux (Ubuntu now; Rocky and Arch later).
+targets are real files in `$HOME`. macOS and Linux (Ubuntu and Arch now; Rocky later).
 
 ## New machine
 
@@ -11,9 +11,11 @@ curl -fsSL https://raw.githubusercontent.com/queso/dotfiles/main/bootstrap.sh | 
 ```
 
 That installs chezmoi, clones this repo to `~/dotfiles`, applies every managed file, and runs the
-scripts in order: system packages (apt on Linux, Homebrew everywhere), the shared `brew/Brewfile`
-(install-only, re-run when the Brewfile changes), tmux terminfo, the herdr service, the herdmates
-plugin. Then by hand: Dank Mono (paid font), `~/.env.local`, `claude` to authenticate.
+scripts in order: system packages (apt on Ubuntu, Homebrew everywhere but Arch), oh-my-zsh, the shared
+`brew/Brewfile` (install-only, re-run when the Brewfile changes), tmux terminfo, the herdr service,
+the herdmates plugin, and on Linux a clone of recap for the Claude Code hooks. Arch gets the same
+tools from pacman (`pacman/packages.txt`) and no Homebrew; `chezmoi` and `zsh` come from pacman
+before the bootstrap. Then by hand: Dank Mono (paid font), `~/.env.local`, `claude` to authenticate.
 
 ## Day to day
 
@@ -40,6 +42,7 @@ plugin. Then by hand: Dank Mono (paid font), `~/.env.local`, `claude` to authent
 | `Library/LaunchAgents/` (macOS only): nightly re-add | services |
 | `dot_ssh/config` (Linux only, magi's) | ssh |
 | `brew/Brewfile` | not a target; consumed by the bundle script |
+| `pacman/packages.txt` | not a target; consumed by the pacman script on Arch |
 
 ## neovim
 
