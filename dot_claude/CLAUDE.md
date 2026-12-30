@@ -22,6 +22,8 @@ Dotfiles on every box are managed by chezmoi with the source repo at ~/dotfiles.
 
 Josh merges from the OKtoMerge Merge page (https://app.oktomerge.dev/dashboard/merge) as a morning routine.
 
+The page reads everything from GitHub. The PR is the only thing you write: its description, its commits, its review replies. Never write to OKtoMerge, its API or its database.
+
 - When a PR needs his yes, finish it and leave it open for that page: out of draft, checks green, review comments answered, up to date with its base. The description says in plain words what changes when it merges, including any deploy or restart.
 - Do not ask for the merge in chat. Say in the final report that it is on the page.
 - Ask in chat only when waiting until the next morning would do harm, such as a fix for something broken in production, or when the repo is not on OKtoMerge.
