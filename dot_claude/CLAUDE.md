@@ -17,3 +17,13 @@ Rules:
 # Config files
 
 Dotfiles on every box are managed by chezmoi with the source repo at ~/dotfiles. Edit the copies in $HOME (.zshrc, .aliases, .gitconfig, .claude/settings.json, .config/herdr/*) directly, then run `chezmoi re-add` and commit in ~/dotfiles. A SessionStart hook reports drift at the start of every session; a nightly job re-adds and pushes. Never symlink into the repo and never use stow.
+
+# Pull requests that need Josh's yes
+
+Josh merges from the OKtoMerge Merge page (https://app.oktomerge.dev/dashboard/merge) as a morning routine.
+
+- When a PR needs his yes, finish it and leave it open for that page: out of draft, checks green, review comments answered, up to date with its base. The description says in plain words what changes when it merges, including any deploy or restart.
+- Do not ask for the merge in chat. Say in the final report that it is on the page.
+- Ask in chat only when waiting until the next morning would do harm, such as a fix for something broken in production, or when the repo is not on OKtoMerge.
+- This gives no new permission to merge. Merge yourself only where Josh has said so for that PR or repo. When he says "merge it" in chat, merge it.
+- Do not squash, rebase or force-push a branch to make its commit count smaller. The page counts the PR's own commits as a sign of rework. Squash merging the PR is fine.
