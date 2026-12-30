@@ -46,3 +46,6 @@ export PATH="$HOME/.npm-global/bin:$PATH"
 
 # Unity CLI
 if [ -f "/Users/josh/.unity/env" ]; then . "/Users/josh/.unity/env"; fi
+
+# Added by Antigravity CLI installer
+export PATH="/home/josh/.local/bin:$PATH"

@@ -1,18 +1,38 @@
 #!/usr/bin/env bash
-# Nightly: pull in-place edits of chezmoi-managed files into the dotfiles repo, commit, push.
-# Drift becomes a commit tagged with the box instead of a mystery.
+# Nightly, and by hand any time: save this machine's edits to the dotfiles repo, take in the
+# other machines' edits, push, and apply what they changed.
+# The apply matters. Without it the next re-add sees this machine's older copy as an edit and
+# commits it over the other machine's change.
 set -uo pipefail
 export PATH="/opt/homebrew/bin:/home/linuxbrew/.linuxbrew/bin:$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin"
 log="$HOME/.local/state/chezmoi-readd.log"; mkdir -p "$(dirname "$log")"
+host=$(hostname -s)
+say() { echo "$(date +%FT%T) $*" >>"$log"; }
+stop() { say "stopped on $host: $*"; exit 1; }
+
 src=$(chezmoi source-path 2>/dev/null) || exit 0
-chezmoi re-add >>"$log" 2>&1 || true
 cd "$src" || exit 0
-git add -u
-git diff --cached --quiet && exit 0
-git commit -q -m "re-add from $(hostname -s) $(date +%F)" >>"$log" 2>&1 || exit 0
-branch=$(git rev-parse --abbrev-ref HEAD)
-if git pull -q --rebase origin "$branch" >>"$log" 2>&1 && git push -q origin HEAD >>"$log" 2>&1; then
-  echo "$(date +%FT%T) pushed re-add from $(hostname -s)" >>"$log"
-else
-  echo "$(date +%FT%T) push failed on $(hostname -s); resolve by hand in $src" >>"$log"
+[ "$(git symbolic-ref -q --short HEAD)" = main ] || stop "$src is not on main (unfinished rebase?); fix by hand"
+
+chezmoi re-add >>"$log" 2>&1 || stop "chezmoi re-add failed; nothing committed or applied"
+# Claude settings differ per machine, so each machine saves its own copy.
+if [ -f "$HOME/.claude/settings.json" ]; then
+  mkdir -p "machines/$host" && cp "$HOME/.claude/settings.json" "machines/$host/claude-settings.json"
+  git add "machines/$host"
 fi
+git add -u
+if ! git diff --cached --quiet; then
+  git commit -q -m "re-add from $host $(date +%F)" >>"$log" 2>&1 || stop "commit failed"
+fi
+
+git fetch -q origin main >>"$log" 2>&1 || stop "fetch failed; will retry next run"
+if ! git rebase -q origin/main >>"$log" 2>&1; then
+  git rebase --abort >>"$log" 2>&1
+  stop "this machine and GitHub changed the same lines; merge by hand in $src"
+fi
+if [ -n "$(git rev-list origin/main..HEAD)" ]; then
+  git push -q origin main >>"$log" 2>&1 || stop "push failed; will retry next run"
+  say "pushed re-add from $host"
+fi
+# Scripts can start services, and re-add skips templates, so neither is applied unattended.
+chezmoi apply --force --exclude=scripts,templates >>"$log" 2>&1 || stop "apply failed"

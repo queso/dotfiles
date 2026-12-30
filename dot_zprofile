@@ -7,3 +7,7 @@ fi
 
 export N_PREFIX="$HOME/.n"
 export PATH="$N_PREFIX/bin:$PATH"
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/josh/.local/bin:$PATH"
