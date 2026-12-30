@@ -1,0 +1,216 @@
+{
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
+    "CP_MODE": "split",
+    "CP_WORKLOAD": "interactive",
+    "CLAUDE_CODE_PLUGIN_DIRS": "/home/josh/Code/TheAITeam/recap/mods/recap-note",
+    "RECAP_DECISIONS": "1"
+  },
+  "model": "opus",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/screenshot-relay.sh"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=/home/josh/Code/TheAITeam/recap/bin/recap.ts; [ -f \"$f\" ] && bun \"$f\" prompt || true",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "clear|startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=/home/josh/Code/TheAITeam/recap/bin/recap.ts; [ -f \"$f\" ] && bun \"$f\" session-start 1/4 || true",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "f=/home/josh/Code/TheAITeam/recap/bin/recap.ts; [ -f \"$f\" ] && bun \"$f\" session-start 2/4 || true",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "f=/home/josh/Code/TheAITeam/recap/bin/recap.ts; [ -f \"$f\" ] && bun \"$f\" session-start 3/4 || true",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "f=/home/josh/Code/TheAITeam/recap/bin/recap.ts; [ -f \"$f\" ] && bun \"$f\" session-start 4/4 || true",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.claude/hooks/chezmoi-drift.sh\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.claude/hooks/herdr-agent-state.sh\" session",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bun /home/josh/Code/TheAITeam/Cortex/src/cli/index.ts msg inbox --hook",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "TeammateIdle": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x $HOME/.local/bin/herdmates ] && $HOME/.local/bin/herdmates hook TeammateIdle || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "TaskCreated": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x $HOME/.local/bin/herdmates ] && $HOME/.local/bin/herdmates hook TaskCreated || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "TaskCompleted": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x $HOME/.local/bin/herdmates ] && $HOME/.local/bin/herdmates hook TaskCompleted || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Read|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/josh/Code/TheAITeam/skim-read-hook/bin/cp-hook.ts",
+            "args": [],
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Read|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=/home/josh/Code/TheAITeam/skim-paging-map/scripts/paging-map-hook.ts; [ -f \"$f\" ] && SKIM_PAGING_MAP_LOG=\"$HOME/.cache/context-prepper/paging-map.jsonl\" bun \"$f\" || true",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bun /home/josh/Code/TheAITeam/Cortex/hooks/cortex-used.ts",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=/home/josh/Code/TheAITeam/recap/bin/recap.ts; [ -f \"$f\" ] && bun \"$f\" stop || true",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bun /home/josh/Code/TheAITeam/Cortex/hooks/cortex-used.ts",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "bash $HOME/.claude/statusline-command.sh"
+  },
+  "enabledPlugins": {
+    "ai-code-audit@ai-code-audit": true,
+    "ai-team@the-ai-team-plugin": true,
+    "devtrack@devtrack": true,
+    "frontend-design@claude-plugins-official": true,
+    "playwright@claude-plugins-official": false,
+    "vercel@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {
+    "ai-code-audit": {
+      "source": {
+        "source": "directory",
+        "path": "/home/josh/Code/TheAITeam/ai-code-audit"
+      }
+    },
+    "devtrack": {
+      "source": {
+        "source": "github",
+        "repo": "queso/DevTrack"
+      }
+    }
+  },
+  "feedbackDrafts": "off",
+  "alwaysThinkingEnabled": true,
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "medium"
+    },
+    "claude-fable-5-2": {
+      "autoCompactWindow": 400000
+    }
+  },
+  "tui": "fullscreen",
+  "skipDangerousModePermissionPrompt": true,
+  "switchModelsOnFlag": false,
+  "agentPushNotifEnabled": true,
+  "cleanupPeriodDays": 90
+}

@@ -1,6 +1,7 @@
 # Not targets: repo plumbing and script inputs.
 README.md
 AUTO_MERGE.md
+machines
 bootstrap.sh
 brew
 pacman

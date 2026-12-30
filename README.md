@@ -21,9 +21,18 @@ before the bootstrap. Then by hand: Dank Mono (paid font), `~/.env.local`, `clau
 
 - Edit files in `$HOME`, then `chezmoi re-add` and commit here. Or `chezmoi edit --apply <file>`.
 - `chezmoi status` shows drift; `chezmoi diff` shows it in full; `chezmoi apply --force <file>` discards it.
-- A Claude Code SessionStart hook (`.claude/hooks/chezmoi-drift.sh`) puts any drift into every
-  agent session's context. A nightly job (`~/.local/bin/chezmoi-readd`, launchd on macOS,
-  systemd timer on Linux) re-adds, commits as `re-add from <host>`, and pushes.
+- A nightly job (`~/.local/bin/chezmoi-readd`, launchd on macOS, systemd timer on Linux; safe to run
+  by hand) re-adds, commits as `re-add from <host>`, rebases on GitHub, pushes, and applies what the
+  other machines changed. It does not run scripts or apply templates. If two machines changed the
+  same lines it backs out, leaves the commit on `main`, and writes the reason to
+  `~/.local/state/chezmoi-readd.log`.
+- A Claude Code SessionStart hook (`.claude/hooks/chezmoi-drift.sh`) puts any drift, and a stopped
+  or unpushed sync, into every agent session's context.
+- `~/.claude/settings.json` belongs to each machine: hooks and paths differ. The nightly job saves it
+  to `machines/<host>/claude-settings.json`. chezmoi creates it on a new machine (from that
+  machine's saved copy, else Arael's on macOS and ramiel's on Linux) and never overwrites it, so a
+  setting meant for every machine has to be made on each one.
+- `re-add` skips templates (`dot_zshenv.tmpl`). An edit to `~/.zshenv` goes into the template by hand.
 - Per-box files that are never in the repo: `~/.gitconfig.local` (included from `.gitconfig`),
   `~/.claude/settings.local.json` (model, autoUpdates, permissions), `~/.env.local`.
 
@@ -36,11 +45,12 @@ before the bootstrap. Then by hand: Dank Mono (paid font), `~/.env.local`, `clau
 | `dot_tmux.conf`; `tmux/terminfo/` are sources for the terminfo script | tmux |
 | `dot_config/nvim/` (LazyVim; `lazy-lock.json` pins plugins across boxes) | neovim |
 | `dot_vimrc`, `dot_gvimrc`, `dot_vim/` (plugins install into `~/.vim/plugged` per box) | vim, kept as fallback until 2026-10-12 |
-| `dot_claude/` (settings, CLAUDE.md, agents, commands, hooks, statusline) | Claude Code |
+| `dot_claude/` (CLAUDE.md, agents, commands, hooks, statusline) | Claude Code |
+| `machines/<host>/claude-settings.json` | not a target; each machine's saved `~/.claude/settings.json` |
 | `dot_config/herdr/` (config with ctrl+j prefix and `prefix+=` rebalance, `bin/herdr-rebalance`) | herdr |
 | `dot_config/systemd/user/` (Linux only): `herdr`, `herdr@<house>`, `chezmoi-readd.timer` | services |
 | `Library/LaunchAgents/` (macOS only): nightly re-add | services |
-| `dot_ssh/config` (Linux only, magi's) | ssh |
+| `private_dot_ssh/config` (Linux only, magi's) | ssh |
 | `brew/Brewfile` | not a target; consumed by the bundle script |
 | `pacman/packages.txt` | not a target; consumed by the pacman script on Arch |
 

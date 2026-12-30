@@ -1,0 +1,182 @@
+{
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
+    "CLAUDE_CODE_PLUGIN_DIRS": "/Users/josh/Code/TheAITeam/recap/mods/recap-note",
+    "RECAP_DECISIONS": "1"
+  },
+  "permissions": {
+    "allow": [
+      "mcp__claude-in-chrome__tabs_context_mcp",
+      "mcp__claude-in-chrome__tabs_create_mcp",
+      "mcp__claude-in-chrome__navigate",
+      "mcp__claude-in-chrome__get_page_text",
+      "mcp__claude-in-chrome__read_page",
+      "mcp__claude-in-chrome__find",
+      "mcp__claude-in-chrome__read_console_messages",
+      "mcp__claude-in-chrome__read_network_requests",
+      "mcp__claude-in-chrome__computer",
+      "mcp__claude-in-chrome__javascript_tool"
+    ]
+  },
+  "model": "opus",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/screenshot-relay.sh"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$HOME/Code/TheAITeam/recap/bin/recap.ts; [ -f \"$f\" ] && bun \"$f\" prompt || true",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.claude/hooks/chezmoi-drift.sh\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.claude/hooks/herdr-agent-state.sh\" session",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "clear|startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$HOME/Code/TheAITeam/recap/bin/recap.ts; [ -f \"$f\" ] && bun \"$f\" session-start 1/4 || true",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "f=$HOME/Code/TheAITeam/recap/bin/recap.ts; [ -f \"$f\" ] && bun \"$f\" session-start 2/4 || true",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "f=$HOME/Code/TheAITeam/recap/bin/recap.ts; [ -f \"$f\" ] && bun \"$f\" session-start 3/4 || true",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "f=$HOME/Code/TheAITeam/recap/bin/recap.ts; [ -f \"$f\" ] && bun \"$f\" session-start 4/4 || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "TeammateIdle": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x $HOME/.local/bin/herdmates ] && $HOME/.local/bin/herdmates hook TeammateIdle || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "TaskCreated": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x $HOME/.local/bin/herdmates ] && $HOME/.local/bin/herdmates hook TaskCreated || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "TaskCompleted": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x $HOME/.local/bin/herdmates ] && $HOME/.local/bin/herdmates hook TaskCompleted || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$HOME/Code/TheAITeam/recap/bin/recap.ts; [ -f \"$f\" ] && bun \"$f\" stop || true",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "bash $HOME/.claude/statusline-command.sh"
+  },
+  "enabledPlugins": {
+    "ai-code-audit@ai-code-audit": true,
+    "ai-team@the-ai-team-plugin": true,
+    "devtrack@devtrack": true,
+    "frontend-design@claude-plugins-official": true,
+    "playwright@claude-plugins-official": false,
+    "vercel@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {
+    "ai-code-audit": {
+      "source": {
+        "source": "directory",
+        "path": "/home/josh/Code/TheAITeam/ai-code-audit"
+      }
+    },
+    "devtrack": {
+      "source": {
+        "source": "github",
+        "repo": "queso/DevTrack"
+      }
+    },
+    "the-ai-team-plugin": {
+      "source": {
+        "source": "directory",
+        "path": "/Users/josh/Code/The-Ai-team"
+      }
+    }
+  },
+  "feedbackDrafts": "off",
+  "alwaysThinkingEnabled": true,
+  "modelSettings": {
+    "claude-opus-5": {
+      "effortLevel": "medium"
+    },
+    "claude-opus-5-5": {
+      "effortLevel": "medium",
+      "autoCompactWindow": 400000
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "high"
+    }
+  },
+  "tui": "fullscreen",
+  "skipDangerousModePermissionPrompt": true,
+  "agentPushNotifEnabled": true
+}

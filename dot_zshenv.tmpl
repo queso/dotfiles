@@ -21,3 +21,7 @@ export PATH="$HOME/.local/bin:$HOME/.bun/bin:$HOME/go/bin:$PATH"
 # agent and pushes failed with "Permission denied (publickey)".
 export SSH_AUTH_SOCK="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/ssh-agent.socket"
 {{ end -}}
+{{ if eq .chezmoi.os "darwin" }}
+# Unity CLI
+if [ -f "{{ .chezmoi.homeDir }}/.unity/env" ]; then . "{{ .chezmoi.homeDir }}/.unity/env"; fi
+{{ end -}}
