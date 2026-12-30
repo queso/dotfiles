@@ -18,14 +18,13 @@ Rules:
 
 Dotfiles on every box are managed by chezmoi with the source repo at ~/dotfiles. Edit the copies in $HOME (.zshrc, .aliases, .gitconfig, .claude/settings.json, .config/herdr/*) directly, then run `chezmoi re-add` and commit in ~/dotfiles. A SessionStart hook reports drift at the start of every session; a nightly job re-adds and pushes. Never symlink into the repo and never use stow.
 
-# Pull requests that need Josh's yes
+# Pull requests
 
-Josh merges from the OKtoMerge Merge page (https://app.oktomerge.dev/dashboard/merge) as a morning routine.
+Josh reviews and merges pull requests every morning. GitHub is the channel: everything he needs to know goes in the PR.
 
-The page reads everything from GitHub. The PR is the only thing you write: its description, its commits, its review replies. Never write to OKtoMerge, its API or its database.
-
-- When a PR needs his yes, finish it and leave it open for that page: out of draft, checks green, review comments answered, up to date with its base. The description says in plain words what changes when it merges, including any deploy or restart.
-- Do not ask for the merge in chat. Say in the final report that it is on the page.
-- Ask in chat only when waiting until the next morning would do harm, such as a fix for something broken in production, or when the repo is not on OKtoMerge.
-- This gives no new permission to merge. Merge yourself only where Josh has said so for that PR or repo. When he says "merge it" in chat, merge it.
-- Do not squash, rebase or force-push a branch to make its commit count smaller. The page counts the PR's own commits as a sign of rework. Squash merging the PR is fine.
+- When a PR needs his yes, finish it: out of draft, checks green, review comments answered, up to date with its base.
+- Write the PR description for him. Say in plain words what changes when it merges, including any deploy or restart.
+- The finished PR is the request to merge. End your report with its link.
+- Ask in chat when waiting until the next morning would do harm, such as a fix for something broken in production.
+- Merge yourself where Josh has said so for that PR or repo, or when he says "merge it" in chat. Squash merge.
+- Keep the branch's commits as they happened until the merge.
