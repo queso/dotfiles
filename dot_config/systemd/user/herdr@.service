@@ -3,7 +3,7 @@
 Description=herdr server, session %i
 
 [Service]
-ExecStart=/home/linuxbrew/.linuxbrew/bin/herdr --session %i server
+ExecStart=/usr/bin/env herdr --session %i server
 Environment=PATH=/home/linuxbrew/.linuxbrew/bin:/home/linuxbrew/.linuxbrew/sbin:%h/.local/bin:/usr/local/bin:/usr/bin:/bin
 Restart=on-failure
 RestartSec=2

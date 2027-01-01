@@ -4,6 +4,7 @@ AUTO_MERGE.md
 machines
 bootstrap.sh
 brew
+pacman
 tmux
 LICENSE
 
@@ -11,6 +12,11 @@ LICENSE
 # extras were toggled in the :LazyExtras UI. The extras set is versioned in
 # lua/config/lazy.lua instead, so this file is pure per-box state.
 .config/nvim/lazyvim.json
+{{ if eq .chezmoi.hostname "ramiel" }}
+# herdr installs this hook itself, at the version its release expects. Ramiel
+# runs herdr 0.9.5 (integration version 11); the copy here is magi's version 9.
+.claude/hooks/herdr-agent-state.sh
+{{ end }}
 {{ if ne .chezmoi.os "linux" }}
 # Linux-only: systemd user units, and magi's ssh config.
 .config/systemd

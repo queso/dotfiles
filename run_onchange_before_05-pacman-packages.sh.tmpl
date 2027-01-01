@@ -1,0 +1,11 @@
+{{ if and (eq .chezmoi.os "linux") (lookPath "pacman") -}}
+#!/bin/bash
+# Arch: the tool tier from pacman instead of Homebrew. Re-runs when the list changes.
+# Package list hash: {{ include "pacman/packages.txt" | sha256sum }}
+set -e
+pkgs=$(grep -v '^[[:space:]]*#' "{{ .chezmoi.sourceDir }}/pacman/packages.txt" | grep .)
+# pacman -T prints the packages that are not installed; no sudo prompt when none are.
+missing=$(pacman -T $pkgs || true)
+[ -z "$missing" ] && exit 0
+sudo pacman -S --needed --noconfirm $missing
+{{ end -}}

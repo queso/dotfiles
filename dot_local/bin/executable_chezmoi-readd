@@ -6,11 +6,14 @@
 set -uo pipefail
 export PATH="/opt/homebrew/bin:/home/linuxbrew/.linuxbrew/bin:$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin"
 log="$HOME/.local/state/chezmoi-readd.log"; mkdir -p "$(dirname "$log")"
-host=$(hostname -s)
 say() { echo "$(date +%FT%T) $*" >>"$log"; }
 stop() { say "stopped on $host: $*"; exit 1; }
 
 src=$(chezmoi source-path 2>/dev/null) || exit 0
+# Ask chezmoi, not `hostname`: Arch does not install that by default, and create_settings.json.tmpl
+# looks for machines/<this same name>/.
+host=$(chezmoi execute-template '{{ .chezmoi.hostname }}' 2>>"$log")
+[ -n "$host" ] || { host=unknown; stop "chezmoi gave no host name; nothing committed or applied"; }
 cd "$src" || exit 0
 [ "$(git symbolic-ref -q --short HEAD)" = main ] || stop "$src is not on main (unfinished rebase?); fix by hand"
 

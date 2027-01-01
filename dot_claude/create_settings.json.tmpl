@@ -1,6 +1,8 @@
 {{- /* Each machine keeps its own Claude settings. This only fills in a missing file on a new or
        rebuilt machine; chezmoi never overwrites or re-adds an existing one. The nightly
-       chezmoi-readd job saves the live file to machines/<host>/claude-settings.json. */ -}}
+       chezmoi-readd job saves the live file to machines/<host>/claude-settings.json.
+       A machine with no saved copy starts from Arael's on macOS and ramiel's on Linux. The hooks in
+       ramiel's do nothing when the repo they run from is not cloned. */ -}}
 {{- $own := joinPath .chezmoi.sourceDir "machines" .chezmoi.hostname "claude-settings.json" -}}
-{{- $like := ternary "Arael" "magi" (eq .chezmoi.os "darwin") -}}
+{{- $like := ternary "Arael" "ramiel" (eq .chezmoi.os "darwin") -}}
 {{- if stat $own }}{{ include $own }}{{ else }}{{ include (joinPath "machines" $like "claude-settings.json") }}{{ end -}}

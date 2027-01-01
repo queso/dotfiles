@@ -1,3 +1,4 @@
+{{ if not (lookPath "pacman") -}}
 #!/bin/bash
 # Tool tier from the shared Brewfile. Re-runs whenever the Brewfile changes.
 # Brewfile hash: {{ include "brew/Brewfile" | sha256sum }}
@@ -7,3 +8,4 @@ set -e
 # Third-party taps need trust once per machine before bundle can use them.
 brew trust derailed/k9s hashicorp/tap 2>/dev/null || true
 brew bundle --no-upgrade --file="{{ .chezmoi.sourceDir }}/brew/Brewfile"
+{{ end -}}

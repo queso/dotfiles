@@ -1,0 +1,11 @@
+#!/bin/bash
+# .zshrc sources ~/.oh-my-zsh/oh-my-zsh.sh; the repo only carries the custom theme.
+# Cloned beside and copied in without overwriting, so it also works when
+# ~/.oh-my-zsh/custom already exists.
+set -e
+[ -f "$HOME/.oh-my-zsh/oh-my-zsh.sh" ] && exit 0
+tmp=$(mktemp -d)
+git clone -q --depth 1 https://github.com/ohmyzsh/ohmyzsh.git "$tmp/omz"
+mkdir -p "$HOME/.oh-my-zsh"
+cp -a -n "$tmp/omz/." "$HOME/.oh-my-zsh/"
+rm -rf "$tmp"
